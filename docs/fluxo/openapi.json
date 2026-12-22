@@ -1,0 +1,262 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "version": "1.0.0",
+    "title": "Presença na academia",
+    "description": "Cadastre a academia, recupere seu identificador e faça o check-in com as coordenadas do local. Em seguida, valide a presença."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:3333",
+      "description": "Execução local"
+    }
+  ],
+  "paths": {
+    "/gyms": {
+      "post": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Cadastrar academia",
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "lat": {
+                      "type": "number"
+                    },
+                    "lon": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "example": {
+                  "id": "36924892-f2fe-4c9f-ae00-ddaa546c75bf",
+                  "name": "Academia Centro",
+                  "lat": -8.05,
+                  "lon": -34.9
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "lat": {
+                    "type": "number"
+                  },
+                  "lon": {
+                    "type": "number"
+                  }
+                }
+              },
+              "example": {
+                "name": "Academia Centro",
+                "lat": -8.05,
+                "lon": -34.9
+              }
+            }
+          }
+        },
+        "description": "Mantenha o cookie session entre as chamadas."
+      },
+      "get": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Localizar academia",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "lat": {
+                        "type": "number"
+                      },
+                      "lon": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                },
+                "example": [
+                  {
+                    "id": "36924892-f2fe-4c9f-ae00-ddaa546c75bf",
+                    "name": "Academia Centro",
+                    "lat": -8.05,
+                    "lon": -34.9
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "description": "Mantenha o cookie session entre as chamadas."
+      }
+    },
+    "/check-ins": {
+      "post": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Fazer check-in",
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "member": {
+                      "type": "string"
+                    },
+                    "gym": {
+                      "type": "string"
+                    },
+                    "day": {
+                      "type": "string"
+                    },
+                    "time": {
+                      "type": "string"
+                    },
+                    "verified": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "example": {
+                  "id": "83f9ad87-3193-450a-8177-97d7e44d60f6",
+                  "member": "585385ee-fdba-4b09-ad9a-823b38f26e34",
+                  "gym": "36924892-f2fe-4c9f-ae00-ddaa546c75bf",
+                  "day": "2026-12-22",
+                  "time": "2026-12-22T20:00:59.447Z",
+                  "verified": false
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "gym": {
+                    "type": "string"
+                  },
+                  "lat": {
+                    "type": "number"
+                  },
+                  "lon": {
+                    "type": "number"
+                  }
+                }
+              },
+              "example": {
+                "gym": "36924892-f2fe-4c9f-ae00-ddaa546c75bf",
+                "lat": -8.05,
+                "lon": -34.9
+              }
+            }
+          }
+        },
+        "description": "Mantenha o cookie session entre as chamadas."
+      }
+    },
+    "/check-ins/{id}": {
+      "patch": {
+        "tags": [
+          "Fluxo local"
+        ],
+        "summary": "Validar presença",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "member": {
+                      "type": "string"
+                    },
+                    "gym": {
+                      "type": "string"
+                    },
+                    "day": {
+                      "type": "string"
+                    },
+                    "time": {
+                      "type": "string"
+                    },
+                    "verified": {
+                      "type": "boolean"
+                    }
+                  }
+                },
+                "example": {
+                  "id": "83f9ad87-3193-450a-8177-97d7e44d60f6",
+                  "member": "585385ee-fdba-4b09-ad9a-823b38f26e34",
+                  "gym": "36924892-f2fe-4c9f-ae00-ddaa546c75bf",
+                  "day": "2026-12-22",
+                  "time": "2026-12-22T20:00:59.447Z",
+                  "verified": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Use o identificador retornado na etapa anterior.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "description": "Mantenha o cookie session entre as chamadas."
+      }
+    }
+  }
+}
